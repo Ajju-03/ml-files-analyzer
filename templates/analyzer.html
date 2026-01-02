@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Preview</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+<!--navigation bar-->  
+<nav class="navbar navbar-expand-lg-bg-white border-bottom border-secondary-subtle custom-navbar">
+  <div class="nav-left">
+    <svg xmlns="http://www.w3.org/2000/svg" class="nav-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#173796" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-database"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /><path d="M4 6v6a8 3 0 0 0 16 0v-6" /><path d="M4 12v6a8 3 0 0 0 16 0v-6" /></svg>
+    <div class="nav-text">
+      <h3 class="mt-1">ML DATA ANALYZER</h3>
+      <small class="mb-3">Intelligent data analysis for ML</small>
+    </div>
+  </div>
+</nav>
+<!--Main Section (filename,upload new file)-->
+<div class="tabs-container">
+  <div class="file-name-box">
+    <b><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1d7bd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-text"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg>Uploaded File:</b>
+    <span>{{ data["Data preview"]["filename"] }}</span>
+  </div>
+  <div class="data-quality-box"><p><b>{{ data["Data"]["Total Rows"]}} Rows x {{data["Data"]["Total Columns"]}} Columns</b></p>
+    <div class="d-flex justify-content-end mt-4 me-4 mb-3">
+      <a href="/" class="btn btn-outline-primary px-4">⬅ Upload New File</a>
+    </div>
+  </div>
+
+  <!-- RADIO BUTTONS -->
+  <input type="radio" name="tab" id="tab1" checked>
+  <input type="radio" name="tab" id="tab2">
+  <input type="radio" name="tab" id="tab3">
+
+  <!-- TAB HEADERS -->
+  <div class="tabs">
+    <label for="tab1">Data Preview</label>
+    <label for="tab2">Statistics</label>
+    <label for="tab3">Data Quality</label>
+  </div>
+
+  <!-- TAB CONTENT -->
+  <div class="tab-content">
+  <!-- Data Preview (Content 1)-->
+    <div class="content content1">
+      <h5># Data Preview</h5>
+      <p>Showing 100 of {{data["Data"]["Total Rows"]}} Rows</p>
+      <table class="table table-bordered">
+        <thead>
+          <tr>{% for col in data["Data preview"]["columns"] %}
+            <th>{{ col }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>{% for row in data["Data preview"]["preview"] %}
+          <tr>{% for col in data["Data preview"]["columns"] %}
+            <td>{{ row[col] }}</td>{% endfor %}
+          </tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!--Statistics (Content 2)--> 
+    <div class="content content2">
+      <div class="container">
+    <!--Numerical Features -->
+        <h5 class="stats-title mt-4 mb-3"># Numerical Features({{ data["Data"]["Numerical Count"]}})</h5>
+        <div class="row g-3">{% for key, val in data["Statistics"]["numerical"].items() %}
+          <div class="col-12">
+            <div class="border rounded-3 p-3">
+              <!-- Feature Name -->
+              <strong># {{ key }}</strong>
+              <!-- Values -->
+              <div class="row mt-2">{% for k, v in val.items() %}
+                <div class="col-3">
+                  <small>{{ k }}<br> <b>{{ v }}</b></small>
+                </div>{% endfor %}
+              </div>
+            </div>
+          </div>{% endfor %}
+        </div>
+      </div>
+
+    <!--Categorical features-->
+      <div class="container">
+        <h5 class="stats-title mt-4 mb-3"># Categorical Features({{ data["Data"]["Categorical Count"]}})</h5>
+        <div class="row g-3">{% for key, val in data["Statistics"]["categorical"].items() %}
+          <div class="col-12">
+            <div class="border rounded-3 p-3">
+              <!-- Feature Name -->
+              <strong># {{ key }}</strong>
+              <!-- Values -->
+              <div class="row mt-2">{% for k, v in val.items() %}
+                <div class="col-3">
+                  <small>{{ k }}<br> <b>{{ v }}</b></small>
+                </div>{% endfor %}
+              </div>
+            </div>
+          </div>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!--Data Quality (Content 3)-->
+    <div class="content content3">
+      <!-- TOP 4 BOXES -->
+      <div class="quality-row">
+        <div class="quality-box">
+          <!--Overall Quality-->
+          <h6>Overall Quality</h6><br>{% set score = data.get("Data Quality", {}).get("Overall", 0) %}
+          <p style="text-align:center;">
+          {% if score >= 80 %}
+          <span style="padding:6px 12px; border-radius:6px; color:#2e7d32; font-weight:bold;">{{ score }}%
+          </span>
+          {% elif score >= 50 %}
+          <span style="padding:6px 12px; border-radius:6px; color:#f9a825; font-weight:bold;">{{ score }}%
+          </span>
+          {% else %}
+          <span style="padding:6px 12px; border-radius:6px; color:#c62828; font-weight:bold;">{{ score }}%
+          </span>
+          {% endif %}
+          </p>
+        </div>
+        <!-- Missing-->
+        <div class="quality-box">
+         <h6>Missing</h6>{% set score = data.get("Data", {}).get("Missing %", 0) %}
+         <p>{{ data["Data Quality"]["Missing"]}}</p>
+         <p style="text-align:center;">
+         {% if score == 0 %}
+         <span style="padding:6px 12px; border-radius:6px; color:#2e7d32; font-weight:bold;">{{ score }}%
+         </span>
+         {% elif score >= 50 %}
+         <span style="padding:6px 12px; border-radius:6px; color: #f9a825; font-weight:bold;">{{ score }}%
+         </span>
+         {% else %}
+         <span style="padding:6px 12px; border-radius:6px; color:#c62828; font-weight:bold;">{{ score }}%
+         </span>
+         {% endif %}
+         </p>
+        </div>
+        <!--Duplicate Rows-->
+        <div class="quality-box">
+          <h6>Duplicate Rows</h6><br>{% set score = data.get("Data", {}).get("Duplicate %", 0) %}
+          <p style="text-align:center;">
+          {% if score == 0 %}
+          <span style="padding:6px 12px; border-radius:6px; color:#2e7d32; font-weight:bold;">
+          {{ score }}%
+          </span>
+          {% elif score >= 50 %}
+          <span style="padding:6px 12px; border-radius:6px; color:#f9a825; font-weight:bold;">{{ score }}%
+          </span>
+          {% else %}
+          <span style="padding:6px 12px; border-radius:6px; color:#c62828; font-weight:bold;">{{ score }}%
+          </span>
+          {% endif %}
+          </p>
+        </div>
+        <!--Total cells-->
+        <div class="quality-box">
+          <h6>Total Cells</h6><br>
+          <p><b>{{ data["Data"]["Total Cells"] }}</b></p>
+          <p>{{ data["Data"]["Total Rows"]}} x {{data["Data"]["Total Columns"]}}</p>
+        </div>
+      </div>
+      <!-- BOTTOM BOX -->
+      <div class="quality-box big-box">
+        <h5 class="data-quality mb-3"># Data Quality ({{ data["Data"]["features"]}})</h5>
+        <div class="row g-3">{% for key, val in data["Data Quality"]["Column Quality"].items() %}
+          <div class="col-12">
+            <div class="border rounded-3 p-3">
+              <!-- Feature Name -->
+              <strong># {{ key }}</strong>
+              <!-- Values -->
+              <div class="row mt-2">{% for k, v in val.items() %}
+                <div class="col-3">
+                  <small>{{ k }}<br> <b>{{ v }}</b></small>
+                </div>{% endfor %}
+              </div>
+            </div>
+          </div>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

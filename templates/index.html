@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Csv Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<!--navigation bar-->  
+<nav class="navbar navbar-expand-lg-bg-white border-bottom border-secondary-subtle custom-navbar">
+  <div class="nav-left">
+    <svg xmlns="http://www.w3.org/2000/svg" class="nav-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#173796" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-database"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /><path d="M4 6v6a8 3 0 0 0 16 0v-6" /><path d="M4 12v6a8 3 0 0 0 16 0v-6" /></svg>
+    <div class="nav-text">
+    <h3 class="mt-1">ML DATA ANALYZER</h3>
+    <small class='mb-3'>Intelligent data analysis for ML</small>
+    </div>
+  </div>
+</nav>
+<!--navigation bar-->  
+
+<div class="container my-5">
+<!--content card-->  
+<!-- main card-->
+<div class="main-card">
+  <div class="card-body upload-box">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#173796" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-upload"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 9l5 -5l5 5" /><path d="M12 4l0 12" /></svg>  
+    <div class="upload-text">
+      <h5>Upload Your Data</h5>
+      <small>Support for CSV, JSON, and Excel files. Get instant AI-powered insights for your ML projects.</small>
+    </div>
+  </div>
+ 
+<!--Inner card-->
+<div class="inner-card mt-3">
+  <div class="card dotted-card p-3">
+    <div id="form1" class="card-body text-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#04491e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-text"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#173796" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-code"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M10 13l-1 2l1 2" /><path d="M14 13l1 2l-1 2" /></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ca7702" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-upload"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 9l5 -5l5 5" /><path d="M12 4l0 12" /></svg>
+      <h5 class="card-title">Drop your file here or click to browse</h5>
+      <small class="card-text">Supports CSV, JSON, and Excel (XLSX/XLS)</small>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+       <!-- Hidden file input -->
+       <input type="file" id="fileUpload" name="file"accept=".csv,.json,.xlsx,.xls" style="display: none;" onchange="this.form.submit()">
+       <!-- Button -->
+       <label for="fileUpload" class="btn btn-outline-primary mt-3">Upload File
+       </label>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- side cards-->
+<div class="row mt-4">
+  <div class="col-sm-6 h-100">
+    <div class="small-card">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1d7bd3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-file-text"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg>
+      <h5 class="card-title">Data Preview</h5>
+      <small class="card-text">View and explore your dataset</small>
+    </div>
+  </div>
+    <div class="col-sm-6 h-100">
+      <div class="small-card">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#278632" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-trending-up"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 17l6 -6l4 4l8 -8" /><path d="M14 7l7 0l0 7" /></svg>
+          <h5 class="card-title">Statistical Analysis</h5>
+          <small class="card-text">Comprehensive stats and distributions</small>
+        </div>
+      </div>
+</div>
+</div>
+</div>
+</body>
+</html>
