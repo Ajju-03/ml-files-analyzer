@@ -49,12 +49,12 @@ def analyze_file(file_path):
     duplicate_rows = df.duplicated().sum()
     total_cells = total_rows * total_cols
     missing_cells = df.isnull().sum().sum()
-    missing_percentage = round((missing_cells / total_cells)*100, 2)
+    missing_percentage = round((missing_cells / len(df))*100, 2)
     duplicate_percentage = round((duplicate_rows / total_rows)*100, 2)
 # cardinality
     cardinality ={} 
     for col in df.columns:
-        cardinality[col] = (df[col].nunique() / total_cells) * 100
+        cardinality[col] = (df[col].nunique() / total_rows) * 100
      
 # columns quality 
     column_quality = {}
@@ -63,12 +63,27 @@ def analyze_file(file_path):
         missing_count = df[col].isnull().sum()
         unique_count = df[col].nunique()
         cardinality = round((unique_count / total_rows) * 100, 2)
+        missing_score = max(0, 100 - missing_percentage)
 
+        # cardinality score
+        if cardinality > 80:
+          cardinality_score = 40      
+        elif cardinality > 50:
+          cardinality_score = 60
+        elif cardinality > 20:
+          cardinality_score = 80
+        else:
+          cardinality_score = 100
+
+        quality_score = round((missing_score + cardinality_score) / 2, 2)
         column_quality[col] = {
             "Missing %": round((missing_count / total_rows) * 100, 2),
             "Unique": unique_count,
-            "Cardinality": cardinality
+            "Cardinality": cardinality,
+            "Quality Score": quality_score
         }
+        overall_column_quality = round(sum(col["Quality Score"] for col in column_quality.values())/ len(column_quality),2)
+
      
 # result
     result = {
@@ -81,8 +96,11 @@ def analyze_file(file_path):
             "categorical": categorical_stats
         },
         "Data Quality": {
-            "Duplicate values": int(duplicate_rows),
-            "Overall": (((total_cells - missing_cells)/ total_cells) * 100),
+            "Overall missing %": round((missing_cells / df.size * 100), 2),
+            "Duplicate values": ((duplicate_rows / df.size * 100),2),
+            "Overall": overall_column_quality
+        },
+        "Data box": {
             "Column Quality": column_quality
         },
         "Data": {
