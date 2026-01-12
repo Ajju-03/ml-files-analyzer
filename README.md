@@ -44,13 +44,19 @@ median, min, max, unique, missing etc..,
 
 # Project Structure 📽️
 |
+
 |--pyache
+
 |--static/css
+
 |--templates/--index.html
             /--analyzer.html
 |--analysis.py
+
 |--app.py
+
 |--requirements.txt
+
 |--readme.md
      
 # How it will work 🤖
